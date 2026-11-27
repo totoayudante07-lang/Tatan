@@ -1,10 +1,17 @@
-# Tatan — 0.0.1
-Prototipo de un pequeño mundo interactivo. No contiene fotografías originales.
+# Tatan — v0.0.16 · Caricias
 
-## Probar
-Publicar mediante GitHub Pages (Settings > Pages > Deploy from a branch > main > /root). No subir recuerdos personales a un sitio público. Abrir la URL publicada en Chrome o Safari. Para iPhone, Compartir > Añadir a pantalla de inicio.
+Un pequeño hogar virtual para recordar a Tatan. Proyecto personal sin fines comerciales.
 
-Localmente, si tienes Python: `python -m http.server 8000` y abre http://localhost:8000. No abrir index.html directamente: los módulos y service worker necesitan HTTP(S).
+## Aplicación
+https://totoayudante07-lang.github.io/Tatan/
 
-## Auditoría
-`npm test` con Node 22 ejecuta seis pruebas sin dependencias. Revisar en Safari real antes de entrega. Arte provisional, sin sonido ni recuerdos; movimiento limitado a rectángulo, sin colisiones con decoración. Motor Canvas provisional. El modo offline requiere una primera visita y almacenamiento conservado. Incrementar CACHE en sw.js en cada versión publicada.
+El archivo `index.html` contiene la versión autónoma aprobada, con todos los sprites, estilos y JavaScript integrados. Los archivos de código modular de la versión inicial se conservan por historial y no son utilizados por la versión publicada. El service worker y manifest permiten la instalación web y el uso offline después de una visita exitosa.
+
+## Instalar en iPhone
+Abrir el enlace en Safari, tocar Compartir y Añadir a pantalla de inicio. Si aparece una versión antigua, cerrar y volver a abrir la aplicación con conexión a internet.
+
+## Privacidad y respaldos
+El repositorio y el sitio son públicos. No subir fotografías originales ni recuerdos personales al repositorio. El álbum funciona localmente en el navegador. Exportar respaldos con regularidad; no se transfieren automáticamente los recuerdos de una demo local a GitHub Pages.
+
+## Estado
+Versión 0.0.16: sprites propios de cariño, corazones, descanso, estaciones, escenarios, fauna, juegos autónomos, decoración y recuerdos. Validación real de Safari/iPhone, persistencia y modo offline pendientes.
