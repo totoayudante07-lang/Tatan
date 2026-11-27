@@ -1,0 +1,7 @@
+export const bounds={left:18,right:162,top:82,bottom:188};
+export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+export function createDog(){return {x:90,y:139,dir:1,state:'idle',remaining:2,target:null,after:'idle',ball:null};}
+export function move(d,x,y,after='idle'){if(!Number.isFinite(x)||!Number.isFinite(y))return;d.target={x:clamp(x,bounds.left,bounds.right),y:clamp(y,bounds.top,bounds.bottom)};d.after=after;d.state='walk';d.remaining=0;}
+function stay(d,state,seconds){d.state=state;d.remaining=seconds;d.target=null;}
+export function act(d,action,x=90,y=172){d.ball=null;switch(action){case 'call':move(d,90,175,'happy');break;case 'pet':stay(d,'happy',4);break;case 'rest':move(d,35,108,'sleep');break;case 'ball':d.ball={x:145,y:155};move(d,145,155,'play');break;case 'move':move(d,x,y);break;}}
+export function update(d,dt,hour=12,rng=Math.random){dt=clamp(Number.isFinite(dt)?dt:0,0,.1);if(d.state==='walk'&&d.target){const dx=d.target.x-d.x,dy=d.target.y-d.y,dist=Math.hypot(dx,dy),step=dt*24;if(Math.abs(dx)>.1)d.dir=dx>0?1:-1;if(dist<=step||dist<.01){d.x=d.target.x;d.y=d.target.y;const next=d.after;stay(d,next,next==='sleep'?14:next==='play'?3:next==='happy'?4:2);return;}d.x+=dx/dist*step;d.y+=dy/dist*step;return;}d.remaining-=dt;if(d.remaining>0)return;d.ball=null;const night=hour>=22||hour<7;if(rng()<(night?.75:.22)){stay(d,'sleep',8+rng()*12);}else if(rng()<.75){move(d,18+rng()*144,82+rng()*106);}else{stay(d,'idle',3+rng()*4);}}
