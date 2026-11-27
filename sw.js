@@ -1,5 +1,5 @@
-const CACHE='tatan-v016';
-const FILES=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png'];
+const CACHE='tatan-v017';
+const FILES=['./','./index.html','./manifest.json','./icons/paw-v017-512.png','./icons/paw-v017-192.png','./icons/paw-v017-180.png','./icons/paw-v017-32.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('tatan-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{const request=event.request;if(request.method!=='GET'||!request.url.startsWith(self.registration.scope))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(request);if(response.ok&&(request.mode==='navigate'||FILES.some(file=>new URL(file,self.registration.scope).href===request.url)))await cache.put(request,response.clone());return response;}catch{const cached=await cache.match(request);if(cached)return cached;if(request.mode==='navigate')return (await cache.match('./index.html'))||Response.error();return Response.error();}})());});
